@@ -1,0 +1,189 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>새로운 계산기</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#dfffdc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+/* 배경 꾸미기 */
+.star{
+    position:absolute;
+    font-size:45px;
+    opacity:0.7;
+}
+
+.s1{top:20px; left:20px;}
+.s2{top:80px; right:50px;}
+.s3{bottom:40px; left:40px;}
+.s4{bottom:70px; right:60px;}
+.s5{top:250px; left:80px;}
+.s6{top:250px; right:80px;}
+
+#calculator{
+    width:500px;
+    background:white;
+    border:8px solid red;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:10px 10px 25px gray;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:blue;
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+#history{
+    width:95%;
+    height:140px;
+    border:3px solid green;
+    background:#f9fff9;
+    margin:auto;
+    margin-bottom:15px;
+    overflow-y:auto;
+    text-align:right;
+    padding:10px;
+    font-size:20px;
+}
+
+#display{
+    width:95%;
+    height:65px;
+    border:3px solid black;
+    font-size:32px;
+    text-align:right;
+    padding-right:10px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100px;
+    height:70px;
+    margin:5px;
+    font-size:28px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:3px 3px 8px gray;
+}
+
+button:hover{
+    background:yellow;
+    transform:scale(1.05);
+}
+
+.footer{
+    margin-top:20px;
+    font-size:30px;
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 배경 장식 -->
+<div class="star s1">✨</div>
+<div class="star s2">🌸</div>
+<div class="star s3">🌼</div>
+<div class="star s4">⭐</div>
+<div class="star s5">🌷</div>
+<div class="star s6">💐</div>
+
+<div id="calculator">
+    <h1>새로운 계산기</h1>
+
+    <!-- 계산 기록 -->
+    <div id="history"></div>
+
+    <!-- 결과창 -->
+    <input type="text" id="display" readonly>
+
+    <!-- 버튼 -->
+    <div>
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('/')">÷</button><br>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="addValue('*')">×</button><br>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('-')">−</button><br>
+
+        <button onclick="addValue('0')">0</button>
+        <button onclick="addValue('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="addValue('+')">+</button><br>
+
+        <button onclick="clearAll()">C</button>
+    </div>
+
+    <!-- 이름 -->
+    <div class="footer">한 성 미</div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let history = document.getElementById("history");
+
+// 숫자 입력
+function addValue(value){
+    display.value += value;
+}
+
+// 계산
+function calculate(){
+
+    // 음성 출력
+    let voice = new SpeechSynthesisUtterance("계산 시작");
+    voice.lang = "ko-KR";
+    speechSynthesis.speak(voice);
+
+    try{
+        let expression = display.value;
+        let result = eval(expression);
+
+        // 계산 과정 누적
+        history.innerHTML += expression + " = " + result + "<br>";
+
+        // 결과 표시
+        display.value = result;
+    }catch{
+        display.value = "오류";
+    }
+}
+
+// 전체 지우기
+function clearAll(){
+    display.value = "";
+    history.innerHTML = "";
+}
+</script>
+
+</body>
+</html>
+```
